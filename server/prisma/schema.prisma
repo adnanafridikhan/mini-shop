@@ -1,0 +1,90 @@
+// This file describes our database tables. Prisma turns it into SQL and TypeScript code.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Category {
+  id       Int       @id @default(autoincrement())
+  name     String    @unique
+  products Product[]
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String
+  // Money is stored as an exact decimal (never Float, which can give 0.1 + 0.2 = 0.30000000000000004)
+  price       Decimal  @db.Decimal(10, 2)
+  categoryId  Int
+  category    Category @relation(fields: [categoryId], references: [id])
+  createdAt   DateTime @default(now())
+  orderItems  OrderItem[]
+
+  @@index([categoryId])
+}
+
+// Who can do what. New users are always CUSTOMER. Admins are made by hand (Phase 7).
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique // we save it in lowercase, so "A@x.com" and "a@x.com" are the same person
+  name         String
+  passwordHash String // the bcrypt hash. We NEVER save the real password.
+  role         Role     @default(CUSTOMER)
+  createdAt    DateTime @default(now())
+  orders       Order[]
+}
+
+// Where an order is in its life. Phase 7 (admin) will move orders from PLACED to SHIPPED and so on.
+enum OrderStatus {
+  PLACED
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+// One order = one checkout. The totals are saved on the order, so they never change later,
+// even if a product price changes tomorrow.
+model Order {
+  id          Int         @id @default(autoincrement())
+  userId      Int
+  user        User        @relation(fields: [userId], references: [id])
+  status      OrderStatus @default(PLACED)
+  subtotal    Decimal     @db.Decimal(10, 2)
+  shipping    Decimal     @db.Decimal(10, 2)
+  vat         Decimal     @db.Decimal(10, 2)
+  total       Decimal     @db.Decimal(10, 2)
+  shipName    String
+  shipPhone   String
+  shipAddress String
+  shipCity    String
+  createdAt   DateTime    @default(now())
+  items       OrderItem[]
+
+  @@index([userId])
+}
+
+// One line of an order. We copy the product name and price at the moment of buying (a "snapshot").
+model OrderItem {
+  id          Int     @id @default(autoincrement())
+  orderId     Int
+  order       Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId   Int
+  product     Product @relation(fields: [productId], references: [id])
+  productName String
+  unitPrice   Decimal @db.Decimal(10, 2)
+  quantity    Int
+
+  @@index([orderId])
+  @@index([productId])
+}
