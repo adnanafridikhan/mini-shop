@@ -1,0 +1,5 @@
+heuristic_goldwasser  CPU 1.25%  MEM 22.48MiB / 3.674GiB
+mini-shop-prod-web-1  CPU 0.00%  MEM 8.277MiB / 3.674GiB
+mini-shop-prod-api-1  CPU 121.66%  MEM 101.6MiB / 3.674GiB
+mini-shop-prod-db-1  CPU 1.00%  MEM 63.67MiB / 3.674GiB
+mini-shop-db  CPU 6.66%  MEM 67.68MiB / 3.674GiB

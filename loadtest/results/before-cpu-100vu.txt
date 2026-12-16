@@ -1,0 +1,5 @@
+keen_mcnulty  CPU 1.55%  MEM 31.96MiB / 3.674GiB
+mini-shop-prod-web-1  CPU 0.00%  MEM 8.277MiB / 3.674GiB
+mini-shop-prod-api-1  CPU 136.05%  MEM 117.3MiB / 3.674GiB
+mini-shop-prod-db-1  CPU 0.91%  MEM 64.17MiB / 3.674GiB
+mini-shop-db  CPU 0.00%  MEM 67.97MiB / 3.674GiB

@@ -1,0 +1,5 @@
+thirsty_chaum  CPU 13.11%  MEM 20.3MiB / 3.674GiB
+mini-shop-prod-api-1  CPU 30.91%  MEM 112.8MiB / 3.674GiB
+mini-shop-prod-web-1  CPU 0.00%  MEM 8.246MiB / 3.674GiB
+mini-shop-prod-db-1  CPU 13.85%  MEM 62.12MiB / 3.674GiB
+mini-shop-db  CPU 0.04%  MEM 67.2MiB / 3.674GiB

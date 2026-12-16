@@ -1,0 +1,26 @@
+# Starts PostgreSQL for local development.
+# Start:  docker compose up -d      Stop:  docker compose down
+# The login values come from the file ".env" (never committed to Git).
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: mini-shop-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Create a .env file first (copy .env.example)}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Create a .env file first (copy .env.example)}
+      POSTGRES_DB: ${POSTGRES_DB:?Create a .env file first (copy .env.example)}
+    ports:
+      # 127.0.0.1 means: only this PC can connect, nobody else on the network
+      - "127.0.0.1:5432:5432"
+    volumes:
+      # Keeps your data safe even if the container is removed
+      - mini-shop-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  mini-shop-pgdata:

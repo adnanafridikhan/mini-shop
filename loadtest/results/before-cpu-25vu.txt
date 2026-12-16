@@ -1,0 +1,5 @@
+loving_haibt  CPU 11.10%  MEM 17.72MiB / 3.674GiB
+mini-shop-prod-web-1  CPU 0.00%  MEM 8.277MiB / 3.674GiB
+mini-shop-prod-api-1  CPU 21.11%  MEM 98.74MiB / 3.674GiB
+mini-shop-prod-db-1  CPU 9.92%  MEM 63.53MiB / 3.674GiB
+mini-shop-db  CPU 0.00%  MEM 67.66MiB / 3.674GiB

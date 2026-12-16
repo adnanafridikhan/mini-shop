@@ -1,0 +1,5 @@
+lucid_cray  CPU 4.52%  MEM 12.43MiB / 3.674GiB
+mini-shop-prod-web-1  CPU 0.00%  MEM 8.277MiB / 3.674GiB
+mini-shop-prod-api-1  CPU 26.29%  MEM 105.6MiB / 3.674GiB
+mini-shop-prod-db-1  CPU 3.72%  MEM 53.7MiB / 3.674GiB
+mini-shop-db  CPU 0.00%  MEM 67.69MiB / 3.674GiB

@@ -1,0 +1,5 @@
+agitated_bohr  CPU 14.48%  MEM 27.83MiB / 3.674GiB
+mini-shop-prod-api-1  CPU 42.37%  MEM 199.2MiB / 3.674GiB
+mini-shop-prod-web-1  CPU 0.00%  MEM 8.246MiB / 3.674GiB
+mini-shop-prod-db-1  CPU 18.57%  MEM 66.72MiB / 3.674GiB
+mini-shop-db  CPU 0.00%  MEM 67.27MiB / 3.674GiB

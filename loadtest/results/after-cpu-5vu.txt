@@ -1,0 +1,5 @@
+hardcore_pare  CPU 3.08%  MEM 13.84MiB / 3.674GiB
+mini-shop-prod-api-1  CPU 10.46%  MEM 84.37MiB / 3.674GiB
+mini-shop-prod-web-1  CPU 0.00%  MEM 8.246MiB / 3.674GiB
+mini-shop-prod-db-1  CPU 9.47%  MEM 50.71MiB / 3.674GiB
+mini-shop-db  CPU 0.00%  MEM 67.18MiB / 3.674GiB
